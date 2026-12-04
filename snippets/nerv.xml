@@ -7,7 +7,7 @@
   <remove-project name="LineageOS/android_vendor_lineage" />
   <remove-project name="LineageOS/android_packages_apps_Settings" />
 
-  <project path="vendor/lineage"
+  <project path="vendor/nerv"
            name="android_vendor_nerv"
            remote="nervos" />
 
