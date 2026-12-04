@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="nervos"
+          fetch="https://github.com/NervOS-pj"
+          revision="lilith" />
+
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+
+  <project path="vendor/lineage"
+           name="android_vendor_nervos"
+           remote="nervos" />
+
+  <project path="packages/apps/Settings"
+           name="android_packages_apps_Settings"
+           remote="nervos" />
+</manifest>
