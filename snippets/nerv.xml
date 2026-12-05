@@ -7,9 +7,19 @@
   <remove-project name="LineageOS/android_vendor_lineage" />
   <remove-project name="LineageOS/android_packages_apps_Settings" />
 
+  <!-- The vendor repo lives at vendor/nerv and all its internal paths use vendor/nerv.
+       Lineage's build/make still hard-codes vendor/lineage in a few places, so link just those
+       files back (not the whole directory: vendor/*/release and vendor/*/build/core wildcards
+       would then see the project twice). -->
   <project path="vendor/nerv"
            name="android_vendor_nerv"
-           remote="nervos" />
+           remote="nervos">
+    <linkfile src="build/core/main.mk" dest="vendor/lineage/build/core/main.mk" />
+    <linkfile src="build/core/pathmap.mk" dest="vendor/lineage/build/core/pathmap.mk" />
+    <linkfile src="config/BoardConfigLineage.mk" dest="vendor/lineage/config/BoardConfigLineage.mk" />
+    <linkfile src="build/envsetup.sh" dest="vendor/lineage/build/envsetup.sh" />
+    <linkfile src="build/tools/roomservice.py" dest="vendor/lineage/build/tools/roomservice.py" />
+  </project>
 
   <project path="packages/apps/Settings"
            name="android_packages_apps_Settings"
